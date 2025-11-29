@@ -1,0 +1,55 @@
+#BlueJ class context
+comment0.target=AVLTree
+comment0.text=\r\n\ AVL\ Tree\ implementation\ supporting\ insertion,\ deletion,\ search,\ and\ inorder\ traversal.\r\n\r\n\ Notes\:\r\n\ -\ Duplicate\ inserts\ are\ ignored.\r\n\ -\ Deleting\ a\ non-existent\ key\ does\ nothing.\r\n\r\n\ Public\ helper\ methods\ included\ for\ testing\:\r\n\ -\ getRootKey()\:\ returns\ the\ key\ at\ the\ root\ (or\ null\ if\ empty).\r\n\ -\ getSize()\:\ returns\ number\ of\ unique\ keys\ stored.\r\n
+comment1.params=key
+comment1.target=void\ insert(int)
+comment1.text=\ Inserts\ key\ into\ the\ AVL\ tree.\ Duplicates\ are\ ignored.\r\n\ -\ Sets\ insertedFlag\ \=\ false\r\n\ -\ Calls\ root\ \=\ insert(root,\ key),\ the\ recursive\ helper\ that\ returns\ the\ new\ subtree\ root.\r\n\ -\ After\ insert\ returns,\ if\ insertedFlag\ is\ true\ the\ size\ is\ implemented.\r\n\ \r\n\ We\ use\ flags\ because\ the\ recursive\ insert\ ignores\ duplicate\ keys,\ so\ we\ need\ to\ know\ whether\ we\ \r\n\ actually\ created\ a\ new\ node.\r\n
+comment10.params=node\ out
+comment10.target=void\ inOrderTraversal(AVLTree.Node,\ java.util.List)
+comment10.text=\r\n\ Adds\ leftsubtree\ results,\ then\ node.key,\ then\ right\ subtree\ results.\ This\ ensures\ ascending\ order.\r\n
+comment11.params=node
+comment11.target=AVLTree.Node\ rebalance(AVLTree.Node)
+comment11.text=\r\n\ Algorithm\:\r\n\ \ -\ Compute\ balance\ \=\ getBalance(node)\r\n\ \ -\ If\ balance\ >\ 1\ (left\ heavy)\:\r\n\ \ \ \ \ \ -\ If\ getBalance(node.left)\ >\=\ 0\ -->\ Left-Left\ (LL)\ case\ -->\ rotateRight(node)\r\n\ \ \ \ \ \ -\ Else\ -->\ Left-Right\ (LR)\ case\ -->\ node.left\ \=\ rotateLeft(node.left)\ then\ rotateRight(node)\r\n\ \ -\ If\ balance\ <\ -1\ (right\ heavy)\:\r\n\ \ \ \ \ \ -\ If\ getBalance(node.right)\ <\=\ 0\ -->\ Right-Right\ (RR)\ case\ -->\ rotateLeft(node)\r\n\ \ \ \ \ \ -\ Else\ -->\ Right-Left\ (RL)\ case\ -->\ node.right\ \=\ rotateRight(node.right)\ then\ rotateLeft(node)\r\n\ \ -\ Else\ return\ node\ unchanged\r\n\ \ \r\n\ \ We\ check\ child\ balances\ because\ a\ heavy\ node\ can\ be\ corrected\ with\ either\ a\ single\ or\ double\ rotation\r\n\ \ depending\ on\ whether\ the\ heavy\ side's\ child\ is\ leaning\ toward\ the\ same\ side\ or\ the\ opposite.\r\n
+comment12.params=y
+comment12.target=AVLTree.Node\ rotateRight(AVLTree.Node)
+comment12.text=\r\n\ rotateRight(Node\ y)\ --\ Used\ for\ LL\r\n\ \r\n\ 1.\ x\ \=\ y.left\r\n\ 2.\ T2\ \=\ x.right\r\n\ 3.\ x.right\ \=\ y\r\n\ 4.\ y.left\ \=\ T2\r\n\ 5.\ Update\ heights\ of\ y,\ then\ x\r\n\ 6.\ Return\ x\ (new\ subtree\ root)\r\n\ \r\n\ Before\:\r\n\r\n\ \ \ \ \ \ \ \ \ \ y\r\n\ \ \ \ \ \ \ \ \ /\r\n\ \ \ \ \ \ \ \ x\r\n\ \ \ \ \ \ \ \ \ \\\r\n\ \ \ \ \ \ \ \ \ \ T2\r\n\ \r\n\ After\:\r\n\ \r\n\ \ \ \ \ x\r\n\ \ \ \ \ \ \ \ \ \ \ \ \\\r\n\ \ \ \ \ \ \ \ \ \ \ \ \ y\r\n\ \ \ \ \ \ \ \ \ \ \ \ /\r\n\ \ \ \ \ \ \ \ \ \ T2\r\n\ \ \r\n
+comment13.params=x
+comment13.target=AVLTree.Node\ rotateLeft(AVLTree.Node)
+comment13.text=\r\n\ rotateLeft(Node\ x)\ --\ Used\ for\ RR\r\n\ \r\n\ Before\:\r\n\r\n\ \ \ \ \ \ \ \ \ \ x\r\n\ \ \ \ \ \ \ \ \ \ \ \\\r\n\ \ \ \ \ \ \ \ \ \ \ \ y\r\n\ \ \ \ \ \ \ \ \ \ \ /\r\n\ \ \ \ \ \ \ \ \ \ T2\r\n\ \ \ \ \ \ \ \ \r\n\ \ \ \ \ \ \ \ 1.\ y\ \=\ x.right\r\n\ \ \ \ \ \ \ \ 2.\ T2\ \=\ y.left\r\n\ \ \ \ \ \ \ \ 3.\ y.left\ \=\ x\r\n\ \ \ \ \ \ \ \ 4.\ x.right\ \=\ T2\r\n\ \ \ \ \ \ \ \ 5.\ Update\ heights\ x,\ y\r\n\ \ \ \ \ \ \ \ 6.\ Return\ y\ (new\ subtree\ root)\r\n\ \ \ \ \ \ \ \ \r\n\ \ \ \ \ \ \ \ After\:\r\n\ \ \ \ \ \ \ \ \r\n\ \ \ \ \ \ \ \ \ \ \ \ y\r\n\ \ \ \ \ \ \ \ \ \ \ /\r\n\ \ \ \ \ \ \ \ \ \ x\r\n\ \ \ \ \ \ \ \ \ \ \ \\\r\n\ \ \ \ \ \ \ \ \ \ \ T2\ \ \r\n\ \ \ \ \ \ \ \ \ \ \ \r\n\ \ \ \ \ \ \ \ Double\ rotations\ (LR\ and\ RL)\ are\ combinations\r\n\ \ \ \ \ \ \ \ -\ LR\:\ first\ rotateLeft(node.left)\ then\ rotateRight(node)\r\n\ \ \ \ \ \ \ \ -\ RL\:\ first\ rotateRight(node.right)\ then\ rotateLeft(node)\r\n
+comment14.params=node
+comment14.target=void\ updateHeight(AVLTree.Node)
+comment14.text=\r\n\ This\ is\ called\ whenever\ subtree\ shape\ may\ have\ changed.\r\n
+comment15.params=n
+comment15.target=int\ height(AVLTree.Node)
+comment15.text=\r\n\ With\ this\ convention\:\ null\ nodes\ will\ have\ height\ 0\ and\ leaf\ nodes\ have\ height\ 1.\r\n
+comment16.params=n
+comment16.target=int\ getBalance(AVLTree.Node)
+comment16.text=\r\n\ Returns\ height(n.left)\ -\ height(n.right)\r\n\ Balance\ >\ +1\ -->\ left-heavy\r\n\ Balance\ <\ -1\ -->\ right-heavy\r\n\ If\ balance\ is\ between\ -1\ and\ +1\ -->\ balanced.\r\n
+comment17.params=node
+comment17.target=AVLTree.Node\ minValueNode(AVLTree.Node)
+comment17.text=\r\n\ Walks\ left\ until\ it\ finds\ the\ left-most\ node\ (smallest\ key).\ This\ is\ used\ in\ deletion\ when\ \r\n\ replacing\ a\ node\ with\ its\ inorder\ successor.\r\n
+comment2.params=key
+comment2.target=void\ delete(int)
+comment2.text=\ Deletes\ key\ from\ the\ AVL\ tree.\ If\ key\ not\ present,\ does\ nothing.\ \r\n\ -\ Sets\ deletedFlag\ \=\ false\r\n\ -\ Calls\ root\ \=\ delete(root,\ key)\r\n\ -\ If\ deletedFlag\ is\ true,\ decrements\ size.\r\n\ \r\n\ Once\ again\ flags\ are\ used\ so\ deleted\ a\ non-existent\ key\ does\ not\ change\ the\ size.\r\n\ \r\n
+comment3.params=key
+comment3.target=boolean\ search(int)
+comment3.text=\ Returns\ true\ if\ key\ is\ present.\r\n\ -\ Calls\ recursive\ search(root,\ key)\ returns\ true\ if\ found\ and\ false\ otherwise.\r\n
+comment4.params=
+comment4.target=java.util.List\ inOrderTraversal()
+comment4.text=\ Returns\ keys\ in\ ascending\ order.\ \r\n\ -\ Collects\ keys\ into\ a\ list\ via\ in-order\ traversal\ (left,\ node,\ right),\ returning\ the\ list\r\n\ -\ This\ is\ important\ for\ tests\!\ In-order\ should\ always\ be\ sorted\ in\ ascending\ order\ if\ the\ tree\r\n\ \ \ is\ a\ correct\ BST\r\n
+comment5.params=
+comment5.target=java.lang.Integer\ getRootKey()
+comment5.text=For\ tests\:\ returns\ the\ key\ at\ the\ root,\ or\ null\ if\ empty.
+comment6.params=
+comment6.target=int\ getSize()
+comment6.text=For\ tests\:\ number\ of\ unique\ keys\ stored
+comment7.params=node\ key
+comment7.target=AVLTree.Node\ insert(AVLTree.Node,\ int)
+comment7.text=\r\n\ 1.\ if\ node\ is\ null\ -->\ create\ new\ Node(key),\ set\ insertedFlag\ \=\ true,\ then\ return\ a\ new\ node\r\n\ 2.\ If\ key\ <\ node.key\ -->\ node.left\ \=\ insert(node.left,\ key)\r\n\ 3.\ Else\ if\ key\ >\ node.key\ -->\ node.right\ \=\ insert(node.right,\ key)\r\n\ 4.\ Else\ (duplicate\ key)\ -->\ return\ node\ (do\ nothing)\r\n\ 5.\ After\ child\ changed\ (or\ not),\ call\ updateHeight(node)\ then\ rebalance(node)\ and\ return\ the\ node\ root.\r\n\ \r\n\ -\ Recursively\ descents\ like\ a\ BST\ insert\r\n\ -\ After\ inserting,\ the\ function\ updates\ heights\ bottom-up\ and\ rebalances\ where\ needed\r\n\ -\ Because\ insertedFlag\ is\ set\ when\ a\ new\ node\ is\ constructed,\ the\ top-level\ insert\ can\ decide\ whether\ to\r\n\ increase\ size\r\n
+comment8.params=node\ key
+comment8.target=AVLTree.Node\ delete(AVLTree.Node,\ int)
+comment8.text=\r\n\ 1.\ If\ node\ \=\=\ null\ -->\ return\ null\ (key\ not\ found)\r\n\ 2.\ If\ key\ <\ node.key\ -->\ recurse\ left\r\n\ 3.\ Else\ if\ key\ >\ node.key\ -->\ recurse\ right\r\n\ 4.\ Else\ (found\ node\ to\ delete)\:\r\n\ \ \ \ \ \ -\ Set\ deletedFlag\ \=\=\ true\r\n\ \ \ \ \ \ -\ If\ node.left\ \=\=\ null\ ||\ node.right\ \=\=\ null\:\r\n\ \ \ \ \ \ \ \ \ \ -\ If\ both\ children\ null\ -->\ node\ \=\ null\ (remove\ leaf)\r\n\ \ \ \ \ \ \ \ \ \ -\ Else\ replace\ node\ with\ its\ non-null\ child\ (this\ deletes\ while\ preserving\ subtree)\\\r\n\ \ \ \ \ \ -\ Else\ (two\ children)\:\r\n\ \ \ \ \ \ \ \ \ \ -\ Find\ inorder\ successor\:\ minValueNode(node.right)\ (smallest\ node\ in\ right\ subtree)\r\n\ \ \ \ \ \ \ \ \ \ -\ Copy\ successor.key\ into\ node.key\r\n\ \ \ \ \ \ \ \ \ \ -\ Delete\ the\ successor\ from\ node.right\ by\ calling\ delete(node.right,\ successor.key)\r\n\ 5.\ After\ deletion\ adjustments,\ if\ node\ \=\=\ null\ return\ null\ (case\ where\ the\ root\ node\ was\ removed)\r\n\ 6.\ Otherwise\ updateHeight(node),\ then\ rebalance(node),\ and\ return\ node\r\n\ \r\n\ -\ Standard\ BST\ deletion\ procedure\ for\ three\ cases\:\ leaf,\ one\ child,\ two\ children.\r\n\ -\ For\ two\ children\ we\ use\ the\ inorder\ successor\ (smallest\ in\ right\ subtree).\ This\ maintains\ BST\ order\r\n\ -\ After\ modifications\ we\ update\ heights\ and\ rebalance\ going\ up\ the\ recursion\r\n
+comment9.params=node\ key
+comment9.target=boolean\ search(AVLTree.Node,\ int)
+comment9.text=\r\n\ Search\ recursion\:\ check\ node\ \=\=\ null\ (false),\ equals\ (true),\ else\ recurse\ left\ or\ right\ depending\r\n\ on\ comparison\r\n
+numComments=18
